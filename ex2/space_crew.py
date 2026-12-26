@@ -75,9 +75,8 @@ def display_mission(mission: SpaceMission) -> None:
 
 
 def main() -> None:
-    separator = "=" * 41
     print("Space Mission Crew Validation")
-    print(separator)
+    print("====================================================")
 
     mission = SpaceMission(
         mission_id="M2024_MARS",
@@ -102,7 +101,7 @@ def main() -> None:
     display_mission(mission)
 
     print()
-    print(separator)
+    print("====================================================")
     try:
         SpaceMission(
             mission_id="M2024_MOON",
@@ -124,9 +123,7 @@ def main() -> None:
     except ValidationError as error:
         print("Expected validation error:")
         for detail in error.errors():
-            # Errors raised in our validator are wrapped by Pydantic;
-            # the original ValueError is kept in the error context.
-            print(detail["ctx"]["error"])
+            print(detail["msg"])
 
 
 if __name__ == "__main__":

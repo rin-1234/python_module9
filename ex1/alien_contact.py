@@ -1,6 +1,5 @@
 from datetime import datetime
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
@@ -22,7 +21,7 @@ class AlienContact(BaseModel):
     signal_strength: float = Field(ge=0.0, le=10.0)
     duration_minutes: int = Field(ge=1, le=1440)
     witness_count: int = Field(ge=1, le=100)
-    message_received: Optional[str] = Field(default=None, max_length=500)
+    message_received: str | None = Field(default=None, max_length=500)
     is_verified: bool = False
 
     @model_validator(mode="after")
@@ -54,9 +53,8 @@ def display_contact(contact: AlienContact) -> None:
 
 
 def main() -> None:
-    separator = "=" * 38
     print("Alien Contact Log Validation")
-    print(separator)
+    print("====================================================")
 
     contact = AlienContact(
         contact_id="AC_2024_001",
@@ -71,7 +69,7 @@ def main() -> None:
     display_contact(contact)
 
     print()
-    print(separator)
+    print("====================================================")
     try:
         AlienContact(
             contact_id="AC_2024_002",
@@ -85,9 +83,7 @@ def main() -> None:
     except ValidationError as error:
         print("Expected validation error:")
         for detail in error.errors():
-            # Errors raised in our validator are wrapped by Pydantic;
-            # the original ValueError is kept in the error context.
-            print(detail["ctx"]["error"])
+            print(detail["msg"])
 
 
 if __name__ == "__main__":

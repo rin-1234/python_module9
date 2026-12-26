@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import BaseModel, Field, ValidationError
 
@@ -14,7 +13,7 @@ class SpaceStation(BaseModel):
     oxygen_level: float = Field(ge=0.0, le=100.0)
     last_maintenance: datetime
     is_operational: bool = True
-    notes: Optional[str] = Field(default=None, max_length=200)
+    notes: str | None = Field(default=None, max_length=200)
 
 
 def display_station(station: SpaceStation) -> None:
@@ -29,9 +28,8 @@ def display_station(station: SpaceStation) -> None:
 
 
 def main() -> None:
-    separator = "=" * 40
     print("Space Station Data Validation")
-    print(separator)
+    print("====================================================")
 
     station = SpaceStation(
         station_id="ISS001",
@@ -44,7 +42,7 @@ def main() -> None:
     display_station(station)
 
     print()
-    print(separator)
+    print("====================================================")
     try:
         SpaceStation(
             station_id="ISS002",
